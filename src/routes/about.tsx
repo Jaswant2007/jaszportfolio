@@ -155,7 +155,7 @@ function About() {
             Certificates & Hackathons
           </h2>
         </Reveal>
-        <div className="mt-8 grid gap-4 sm:grid-cols-2">
+        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {certificates.map((c, i) => (
             <Reveal key={c.title + i} delay={i * 0.06}>
               <div className="h-full flex flex-col justify-between rounded-3xl border border-border bg-card p-6 lift">

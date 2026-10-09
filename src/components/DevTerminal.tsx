@@ -67,7 +67,7 @@ export function DevTerminal({ isOpen, onClose }: { isOpen: boolean; onClose: () 
               <span className="text-emerald-400 font-mono">contact</span>
               <span>Shows direct email & social handles</span>
               <span className="text-emerald-400 font-mono">theme</span>
-              <span>Toggles light/dark theme</span>
+              <span>Shows the locked dark theme</span>
               <span className="text-emerald-400 font-mono">clear</span>
               <span>Clears terminal history</span>
               <span className="text-emerald-400 font-mono">sudo</span>
@@ -170,10 +170,9 @@ export function DevTerminal({ isOpen, onClose }: { isOpen: boolean; onClose: () 
         break;
 
       case "theme":
-        document.documentElement.classList.toggle("dark");
-        const isDark = document.documentElement.classList.contains("dark");
-        localStorage.setItem("theme", isDark ? "dark" : "light");
-        output = <p className="text-emerald-400">Switched theme to {isDark ? "Dark Mode 🌙" : "Light Mode ☀️"}</p>;
+        document.documentElement.classList.add("dark");
+        localStorage.setItem("theme", "dark");
+        output = <p className="text-emerald-400">Dark Mode is locked for the portfolio.</p>;
         break;
 
       case "clear":

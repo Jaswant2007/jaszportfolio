@@ -136,13 +136,8 @@ function RootShell({ children }: { children: ReactNode }) {
             __html: `
               (function() {
                 try {
-                  var saved = localStorage.getItem('theme');
-                  var pref = window.matchMedia('(prefers-color-scheme: dark)').matches;
-                  if (saved === 'dark' || (!saved && pref)) {
-                    document.documentElement.classList.add('dark');
-                  } else if (saved === 'light') {
-                    document.documentElement.classList.remove('dark');
-                  }
+                  document.documentElement.classList.add('dark');
+                  localStorage.setItem('theme', 'dark');
                 } catch(e) {}
               })();
             `,

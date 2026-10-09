@@ -78,17 +78,23 @@ export const currentlyLearning = [
 
 export const certificates = [
   {
+    title: "Vibe Coding",
+    org: "Vel Tech High Tech",
+    date: "08-10-2026",
+    credentialUrl: "https://mywallet.profential.com/student/public/certificate/view/a0e1abf9-a6c3-f111-bf5b-6045bdcf096c/18de6d43-7ca4-41b3-9d42-b715db6f1bd6/983f61c3-7bc1-f111-bf5b-6045bdcf096c",
+  },
+  {
     title: "System Siege Hackthon",
     org: "Amrita Vishwa Vidyapeetham",
     date: "18-07-2026",
-    credentialUrl:"https://unstop.com/certificate-preview/e5347b8e-7cad-4301-b7df-52f28059ad1f",
+    credentialUrl: "https://unstop.com/certificate-preview/e5347b8e-7cad-4301-b7df-52f28059ad1f",
   },
   {
-    title:"HACK-A-RUCKUS 2.0",
+    title: "HACK-A-RUCKUS 2.0",
     org: "Amrita Vishwa Vidyapeetham",
     date: "22-12-2025",
-    credentialUrl:"https://unstop.com/certificate-preview/621f8dce-39f2-4790-a2bc-d9f79f58ca8d"
-  }
+    credentialUrl: "https://unstop.com/certificate-preview/621f8dce-39f2-4790-a2bc-d9f79f58ca8d",
+  },
 ];
 
 export const skillGroups = [

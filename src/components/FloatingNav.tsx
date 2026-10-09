@@ -1,7 +1,7 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { motion, AnimatePresence } from "motion/react";
-import { useState, useEffect } from "react";
-import { Sun, Moon, Terminal as TerminalIcon, FileText } from "lucide-react";
+import { useState } from "react";
+import { Terminal as TerminalIcon, FileText } from "lucide-react";
 import { navLinks, profile } from "@/data/portfolio";
 import { DevTerminal } from "@/components/DevTerminal";
 import { ResumeModal } from "@/components/ResumeModal";
@@ -9,21 +9,8 @@ import { ResumeModal } from "@/components/ResumeModal";
 export function FloatingNav() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const [open, setOpen] = useState(false);
-  const [isDark, setIsDark] = useState(true);
   const [terminalOpen, setTerminalOpen] = useState(false);
   const [resumeOpen, setResumeOpen] = useState(false);
-
-  useEffect(() => {
-    const isDarkClass = document.documentElement.classList.contains("dark");
-    setIsDark(isDarkClass);
-  }, []);
-
-  const toggleTheme = () => {
-    document.documentElement.classList.toggle("dark");
-    const nextDark = document.documentElement.classList.contains("dark");
-    setIsDark(nextDark);
-    localStorage.setItem("theme", nextDark ? "dark" : "light");
-  };
 
   return (
     <>
@@ -78,17 +65,6 @@ export function FloatingNav() {
               className="flex h-9 w-9 items-center justify-center rounded-full border border-border bg-card text-foreground transition-all hover:bg-secondary hover:text-primary"
             >
               <TerminalIcon className="h-4 w-4" />
-            </button>
-
-            {/* Theme Toggle */}
-            <button
-              type="button"
-              onClick={toggleTheme}
-              aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
-              title={isDark ? "Light Mode" : "Dark Mode"}
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-border bg-card text-foreground transition-all hover:bg-secondary hover:text-primary"
-            >
-              {isDark ? <Sun className="h-4 w-4 text-amber-400" /> : <Moon className="h-4 w-4 text-slate-700" />}
             </button>
 
             {/* Resume Button */}
