@@ -173,7 +173,7 @@ function About() {
                     rel="noreferrer noopener"
                     className="mt-6 inline-flex items-center gap-1.5 text-xs font-semibold text-primary hover:underline"
                   >
-                    <span>View Official Credential</span>
+                    <span>View Credential</span>
                     <ExternalLink className="h-3.5 w-3.5" />
                   </a>
                 )}

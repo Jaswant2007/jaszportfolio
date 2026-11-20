@@ -78,10 +78,10 @@ export const currentlyLearning = [
 
 export const certificates = [
   {
-    title: "Vibe Coding",
+    title: "VIBE CODING",
     org: "Vel Tech High Tech",
-    date: "08-10-2026",
-    credentialUrl: "https://mywallet.profential.com/student/public/certificate/view/a0e1abf9-a6c3-f111-bf5b-6045bdcf096c/18de6d43-7ca4-41b3-9d42-b715db6f1bd6/983f61c3-7bc1-f111-bf5b-6045bdcf096c",
+    date: "8th & 9th October, 2026",
+    credentialUrl: "/certificates/vibe-coding-certificate.jpg",
   },
   {
     title: "System Siege Hackthon",
