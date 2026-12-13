@@ -57,7 +57,6 @@ export const personJsonLd = () =>
     knowsAbout: [
       "Full-Stack Web Development",
       "JavaScript",
-      "Python",
       "Java",
       "C",
       "Data Structures and Algorithms",

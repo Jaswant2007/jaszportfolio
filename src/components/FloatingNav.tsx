@@ -1,16 +1,14 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { motion, AnimatePresence } from "motion/react";
 import { useState } from "react";
-import { Terminal as TerminalIcon, FileText } from "lucide-react";
-import { navLinks, profile } from "@/data/portfolio";
+import { Terminal as TerminalIcon } from "lucide-react";
+import { navLinks } from "@/data/portfolio";
 import { DevTerminal } from "@/components/DevTerminal";
-import { ResumeModal } from "@/components/ResumeModal";
 
 export function FloatingNav() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const [open, setOpen] = useState(false);
   const [terminalOpen, setTerminalOpen] = useState(false);
-  const [resumeOpen, setResumeOpen] = useState(false);
 
   return (
     <>
@@ -65,16 +63,6 @@ export function FloatingNav() {
               className="flex h-9 w-9 items-center justify-center rounded-full border border-border bg-card text-foreground transition-all hover:bg-secondary hover:text-primary"
             >
               <TerminalIcon className="h-4 w-4" />
-            </button>
-
-            {/* Resume Button */}
-            <button
-              type="button"
-              onClick={() => setResumeOpen(true)}
-              className="hidden items-center gap-1.5 rounded-full border border-border bg-card px-3.5 py-1.5 text-xs font-semibold transition-all hover:bg-secondary md:inline-flex"
-            >
-              <FileText className="h-3.5 w-3.5 text-primary" />
-              <span>Resume</span>
             </button>
 
             {/* Connect Button */}
@@ -133,16 +121,6 @@ export function FloatingNav() {
               ))}
 
               <div className="pt-2 border-t border-border/50 flex gap-2">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setOpen(false);
-                    setResumeOpen(true);
-                  }}
-                  className="flex-1 flex items-center justify-center gap-1.5 rounded-2xl border border-border bg-card py-2.5 text-xs font-semibold"
-                >
-                  <FileText className="h-3.5 w-3.5 text-primary" /> Resume
-                </button>
                 <Link
                   to="/contact"
                   onClick={() => setOpen(false)}
@@ -156,9 +134,8 @@ export function FloatingNav() {
         </AnimatePresence>
       </header>
 
-      {/* Terminal & Resume Modals */}
+      {/* Terminal Modal */}
       <DevTerminal isOpen={terminalOpen} onClose={() => setTerminalOpen(false)} />
-      <ResumeModal isOpen={resumeOpen} onClose={() => setResumeOpen(false)} />
     </>
   );
 }

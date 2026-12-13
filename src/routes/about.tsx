@@ -1,13 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { motion } from "motion/react";
-import { useState } from "react";
-import { GraduationCap, MapPin, Award, BookOpen, FileText, ExternalLink } from "lucide-react";
+import { GraduationCap, MapPin, Award, BookOpen, ExternalLink } from "lucide-react";
 import { PageShell, SectionHeading } from "@/components/PageShell";
 import { Reveal } from "@/components/Reveal";
 import { TiltCard } from "@/components/TiltCard";
 import { profile, education, currentlyLearning, certificates, codingProfiles, socials } from "@/data/portfolio";
 import { pageSeo } from "@/lib/seo";
-import { ResumeModal } from "@/components/ResumeModal";
 
 export const Route = createFileRoute("/about")({
   head: () =>
@@ -15,14 +13,12 @@ export const Route = createFileRoute("/about")({
       path: "/about",
       title: "About Jaswant Yuvarajan | CSE Student at Amrita Vishwa Vidyapeetham",
       description:
-        "About Jaswant Yuvarajan — B.Tech Computer Science & Engineering student at Amrita Vishwa Vidyapeetham, Chennai, full-stack developer, with his academic journey, learning path and certificates.",
+        "About Jaswant Yuvarajan — Semester 4 B.Tech Computer Science & Engineering student at Amrita Vishwa Vidyapeetham, Chennai, with his academic journey, learning path and certificates.",
     }),
   component: About,
 });
 
 function About() {
-  const [resumeOpen, setResumeOpen] = useState(false);
-
   return (
     <PageShell variant="curtain">
       {/* Profile Overview */}
@@ -70,7 +66,7 @@ function About() {
             <div className="flex items-center gap-2 text-primary font-semibold text-xs uppercase tracking-wider">
               <Award className="h-4 w-4" /> Core Focus
             </div>
-            <p className="mt-2 font-display text-base font-semibold">Full Stack Dev & DSA</p>
+            <p className="mt-2 font-display text-base font-semibold">Web Dev, DSA & Testing</p>
           </div>
         </Reveal>
       </section>
@@ -85,13 +81,6 @@ function About() {
                 Academic Journey
               </h2>
             </div>
-            <button
-              type="button"
-              onClick={() => setResumeOpen(true)}
-              className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-4 py-2 text-xs font-semibold transition-colors hover:bg-secondary"
-            >
-              <FileText className="h-4 w-4 text-primary" /> View Resume
-            </button>
           </div>
         </Reveal>
 
@@ -211,18 +200,9 @@ function About() {
             >
               Get In Touch With Jaswant
             </Link>
-            <button
-              type="button"
-              onClick={() => setResumeOpen(true)}
-              className="inline-flex items-center justify-center rounded-full border border-border bg-card px-6 py-3.5 text-xs sm:text-sm font-semibold hover:bg-secondary transition-colors"
-            >
-              Download Resume PDF
-            </button>
           </div>
         </Reveal>
       </section>
-
-      <ResumeModal isOpen={resumeOpen} onClose={() => setResumeOpen(false)} />
     </PageShell>
   );
 }

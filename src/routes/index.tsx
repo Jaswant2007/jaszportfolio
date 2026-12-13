@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { motion } from "motion/react";
 import { useState } from "react";
-import { FileText, ArrowRight, Code, Sparkles, Terminal as TerminalIcon } from "lucide-react";
+import { ArrowRight, Code, Sparkles, Terminal as TerminalIcon } from "lucide-react";
 import { HeroScene } from "@/components/HeroScene";
 import { PageShell } from "@/components/PageShell";
 import { Reveal } from "@/components/Reveal";
@@ -9,7 +9,6 @@ import { TiltCard } from "@/components/TiltCard";
 import { LeetCodeStats } from "@/components/LeetCodeStats";
 import { GitHubExplorer } from "@/components/GitHubExplorer";
 import { FreelanceServices } from "@/components/FreelanceServices";
-import { ResumeModal } from "@/components/ResumeModal";
 import { ProjectCaseStudyModal } from "@/components/ProjectCaseStudyModal";
 import { profile, projects, currentlyLearning, codingProfiles, Project } from "@/data/portfolio";
 import { pageSeo, personJsonLd, websiteJsonLd } from "@/lib/seo";
@@ -26,7 +25,6 @@ export const Route = createFileRoute("/")({
 });
 
 function Home() {
-  const [resumeOpen, setResumeOpen] = useState(false);
   const [caseStudyProject, setCaseStudyProject] = useState<Project | null>(null);
 
   return (
@@ -105,15 +103,6 @@ function Home() {
               <span className="relative z-10">Explore My Work</span>
               <ArrowRight className="relative z-10 h-4 w-4 transition-transform group-hover:translate-x-1" />
             </Link>
-
-            <button
-              type="button"
-              onClick={() => setResumeOpen(true)}
-              className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-5 py-3.5 text-xs sm:text-sm font-semibold transition-all hover:bg-secondary lift"
-            >
-              <FileText className="h-4 w-4 text-primary" />
-              <span>Download Resume</span>
-            </button>
 
             <Link
               to="/contact"
@@ -298,7 +287,6 @@ function Home() {
       <FreelanceServices />
 
       {/* MODALS */}
-      <ResumeModal isOpen={resumeOpen} onClose={() => setResumeOpen(false)} />
       <ProjectCaseStudyModal project={caseStudyProject} onClose={() => setCaseStudyProject(null)} />
     </PageShell>
   );

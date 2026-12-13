@@ -102,6 +102,13 @@ export function ProjectCaseStudyModal({
                     </div>
                   </li>
                 </>
+              ) : project.features?.length ? (
+                project.features.map((feature) => (
+                  <li key={feature} className="flex items-start gap-2.5 rounded-xl border border-border p-3">
+                    <CheckCircle className="h-4 w-4 text-primary shrink-0 mt-0.5" />
+                    <p className="text-xs leading-relaxed text-muted-foreground">{feature}</p>
+                  </li>
+                ))
               ) : (
                 <li className="flex items-start gap-2.5 rounded-xl border border-border p-3 col-span-2">
                   <CheckCircle className="h-4 w-4 text-primary shrink-0 mt-0.5" />

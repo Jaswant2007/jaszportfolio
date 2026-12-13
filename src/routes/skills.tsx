@@ -29,8 +29,7 @@ type SkillItem = {
 
 const detailedSkills: SkillItem[] = [
   { name: "C", category: "Programming", status: "Practicing" },
-  { name: "Python", category: "Programming", status: "Building with" },
-  { name: "Java", category: "Programming", status: "Familiar" },
+  { name: "Java", category: "Programming", status: "Building with" },
   { name: "JavaScript", category: "Programming", status: "Building with" },
   { name: "TypeScript", category: "Programming", status: "Building with" },
 
@@ -89,11 +88,10 @@ function Skills() {
                 role="tab"
                 aria-selected={activeCategory === cat}
                 onClick={() => setActiveCategory(cat)}
-                className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-all ${
-                  activeCategory === cat
+                className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-all ${activeCategory === cat
                     ? "bg-primary text-primary-foreground shadow-sm"
                     : "border border-border bg-card hover:bg-secondary text-muted-foreground"
-                }`}
+                  }`}
               >
                 {cat}
               </button>
@@ -127,13 +125,12 @@ function Skills() {
                     {sk.category}
                   </span>
                   <span
-                    className={`rounded-full px-2.5 py-0.5 text-[10px] font-semibold ${
-                      sk.status === "Building with"
+                    className={`rounded-full px-2.5 py-0.5 text-[10px] font-semibold ${sk.status === "Building with"
                         ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
                         : sk.status === "Practicing"
                           ? "bg-blue-500/10 text-blue-600 dark:text-blue-400"
                           : "bg-amber-500/10 text-amber-600 dark:text-amber-400"
-                    }`}
+                      }`}
                   >
                     {sk.status}
                   </span>

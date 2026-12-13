@@ -18,10 +18,9 @@ export const profile = {
     "B.Tech Computer Science & Engineering student at Amrita Vishwa Vidyapeetham, Chennai. Full-Stack Developer focused on building practical web applications, strengthening Data Structures and Algorithms, and learning modern software development.",
   tagline: "Full-Stack Developer focused on building practical web applications, strengthening Data Structures and Algorithms, and modern software engineering.",
   intro:
-    "I'm Jaswant Yuvarajan, a B.Tech Computer Science & Engineering student at Amrita Vishwa Vidyapeetham, Chennai. As a Full-Stack Developer, I build practical web applications, solve algorithm problems daily, and apply clean software design principles.",
+    "I'm Jaswant Yuvarajan, a Semester 4 B.Tech Computer Science & Engineering student at Amrita Vishwa Vidyapeetham, Chennai. I build practical web applications, practice Data Structures and Algorithms daily, and focus on writing clean, reliable software.",
   location: "Chennai, India",
   email: "jas22happy@gmail.com",
-  resumeUrl: "",
   photo: "/profile.jpg",
 };
 
@@ -60,8 +59,8 @@ export const education = [
 
 export const currentlyLearning = [
   {
-    title: "Python",
-    detail: "Core language, OOP, file handling and building small automation scripts.",
+    title: "Java",
+    detail: "Core language, OOP principles, collections, and problem solving.",
     progress: "In progress",
   },
   {
@@ -98,7 +97,7 @@ export const certificates = [
 ];
 
 export const skillGroups = [
-  { group: "Languages", items: ["Python", "C", "Java", "JavaScript", "TypeScript"] },
+  { group: "Languages", items: ["C", "Java", "JavaScript", "TypeScript"] },
   { group: "Frontend", items: ["HTML5", "CSS3", "React", "Tailwind CSS", "Responsive UI"] },
   { group: "Backend", items: ["Node.js", "Express", "REST APIs"] },
   { group: "Databases", items: ["Supabase", "PostgreSQL", "Database Management"] },
@@ -111,6 +110,7 @@ export type Project = {
   description: string;
   category: "Web" | "AI/ML" | "C" | "Java" | "Hardware" | "Other";
   tech: string[];
+  features?: string[];
   image?: string;
   github?: string;
   demo?: string;
@@ -125,63 +125,36 @@ export const projects: Project[] = [
     github: "https://github.com/Jaswant2007/trackingsystem.git",
     demo: "https://trackingsystem-eosin.vercel.app/",
   },
-  /*{
-    title: "Python Practice Toolkit",
+  {
+    title: "Hackathon Digest Agent",
     description:
-      "A growing collection of Python scripts and DSA solutions written while learning — clean, commented and tested.",
+      "An AI agent built in n8n that finds upcoming hackathons in Chennai, Tamil Nadu, India and worldwide, and emails a digest showing whether each is free or paid.",
     category: "AI/ML",
-    tech: ["Python", "Algorithms"],
-    github: "https://github.com/Jaswant2007",
-  },
-  {
-    title: "C Programming Lab Work",
-    description:
-      "Structured C programs covering pointers, arrays, structures and file handling from coursework.",
-    category: "C",
-    tech: ["C", "GCC"],
-    github: "https://github.com/Jaswant2007",
-  },
-  {
-    title: "Java Mini Projects",
-    description: "Object-oriented Java exercises and small console applications.",
-    category: "Java",
-    tech: ["Java", "OOP"],
-    github: "https://github.com/Jaswant2007",
-  },
-  */
-];
-
-export const projectCategories = ["All", "Web", "DSA", "Hardware", "Other"] as const;
-
-export const articles = [
-  {
-    title: "Starting DSA the right way",
-    description:
-      "How I structure daily problem solving, track patterns and avoid tutorial loops as a first-year CSE student.",
-    category: "DSA",
-    date: "2026",
-    readingTime: "5 min read",
-    tags: ["DSA", "Learning", "Consistency"],
-    url: "",
-  },
-  {
-    title: "Why Python clicked for me",
-    description:
-      "Notes on moving from C to Python, what felt easier, what felt strange, and the mental model that helped.",
-    category: "Python",
-    date: "2026",
-    readingTime: "4 min read",
-    tags: ["Python", "Beginner"],
-    url: "",
+    tech: [
+      "n8n (AI Agent)",
+      "Claude Sonnet 5.5 (Anthropic)",
+      "Anthropic web search",
+      "Gmail node (OAuth2)",
+      "JSON configuration",
+      "GitHub Actions",
+    ],
+    features: [
+      "Searches the web for hackathons across four levels: Chennai, the rest of Tamil Nadu, India and global.",
+      "Labels each event Free, Paid (with the fee if known) or \"Not stated\", and marks unconfirmed details instead of guessing.",
+      "Removes duplicates, leaves out ended events and sorts each section by nearest registration deadline.",
+      "Emails an HTML digest through Gmail, with a table for each region and registration links.",
+    ],
+    github: "https://github.com/Jaswant2007/hackathon-digest-agent",
   },
 ];
+
+export const projectCategories = ["All", "Web", "AI/ML", "DSA", "Hardware", "Other"] as const;
 
 export const navLinks = [
   { label: "Home", to: "/" },
   { label: "About", to: "/about" },
   { label: "Skills", to: "/skills" },
   { label: "Projects", to: "/projects" },
-  { label: "Articles", to: "/articles" },
   { label: "Contact", to: "/contact" },
 ] as const;
 
