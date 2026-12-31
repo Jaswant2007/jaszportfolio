@@ -26,7 +26,7 @@ export const profile = {
 
 export const socials = [
   { label: "GitHub", href: "https://github.com/Jaswant2007", handle: "@Jaswant2007" },
-  { label: "LinkedIn", href: "https://www.linkedin.com/", handle: "https://www.linkedin.com/in/jaswant-yuvarajan-6bb443383/" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/jaswant-yuvarajan-6bb443383/", handle: "jaswant-yuvarajan-6bb443383" },
   { label: "Email", href: `mailto:${profile.email}`, handle: profile.email },
 ];
 
@@ -119,7 +119,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     title: "LearnSphere",
-    description:"LearnSphere is a fully responsive student productivity platform featuring a study planner, progress dashboard, Pomodoro timer, and notes system — built from scratch with HTML, CSS, and JavaScript.",
+    description: "LearnSphere is a fully responsive student productivity platform featuring a study planner, progress dashboard, Pomodoro timer, and notes system — built from scratch with HTML, CSS, and JavaScript.",
     category: "Web",
     tech: ["HTML5", "CSS3", "Vanilla JavaScript", "Font Awesome"],
     github: "https://github.com/Jaswant2007/trackingsystem.git",

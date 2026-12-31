@@ -57,14 +57,28 @@ export const personJsonLd = () =>
     knowsAbout: [
       "Full-Stack Web Development",
       "JavaScript",
+      "TypeScript",
+      "React",
       "Java",
       "C",
       "Data Structures and Algorithms",
+      "Software Testing",
+      "AI Agents & Workflow Automation",
     ],
     sameAs: [
       ...socials.filter((s) => s.href.startsWith("http")).map((s) => s.href),
       ...codingProfiles.map((p) => p.href),
     ].filter((href, i, all) => all.indexOf(href) === i),
+  });
+
+export const aboutProfileJsonLd = () =>
+  JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    url: canonical("/about"),
+    name: `About ${profile.fullName}`,
+    description: profile.intro,
+    mainEntity: JSON.parse(personJsonLd()),
   });
 
 export const websiteJsonLd = () =>
